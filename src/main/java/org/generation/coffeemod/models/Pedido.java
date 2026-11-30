@@ -13,7 +13,7 @@ public class Pedido {
     @Column(name = "id_pedido")
     private Integer id;
 
-    @Column(name = "fecha")
+    @Column(name = "fecha", updatable = false)
     private LocalDateTime fecha;
 
     @Column(name = "total", precision = 10, scale = 2, nullable = false)
@@ -30,6 +30,13 @@ public class Pedido {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_estado", nullable = false)
     private EstadoPedido estado;
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.fecha == null) {
+            this.fecha = LocalDateTime.now();
+        }
+    } // fecha automatica
 
     public Pedido() {
     }

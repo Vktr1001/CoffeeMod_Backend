@@ -38,3 +38,6 @@ out/
 
 ### Credenciales locales ###
 application-local.properties
+
+.gradle/
+build/

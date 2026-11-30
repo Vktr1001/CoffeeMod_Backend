@@ -21,11 +21,18 @@ public class MensajeContacto {
     @Column(name = "mensaje", columnDefinition = "TEXT", nullable = false)
     private String mensaje;
 
-    @Column(name = "fecha")
+    @Column(name = "fecha", updatable = false)
     private LocalDateTime fecha;
 
     public MensajeContacto() {
-    }
+    } // constructor
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.fecha == null) {
+            this.fecha = LocalDateTime.now();
+        }
+    } //asigna fecha automaticamente
 
     public Integer getId() {
         return id;
