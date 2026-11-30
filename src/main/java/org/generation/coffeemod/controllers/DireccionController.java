@@ -35,7 +35,7 @@ public class DireccionController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<DireccionService> updateDireccion(@PathVariable Integer id, @RequestBody Direccion direccion){
+    public ResponseEntity<Direccion> updateDireccion(@PathVariable Integer id, @RequestBody Direccion direccion){
         return ResponseEntity.ok(service.updateDireccion(id, direccion));
     }
 
