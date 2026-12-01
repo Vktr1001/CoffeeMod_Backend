@@ -18,4 +18,10 @@ public class ApiExceptionHandler {
         HttpStatus status = mensaje.startsWith("No existe") ? HttpStatus.NOT_FOUND : HttpStatus.BAD_REQUEST;
         return ResponseEntity.status(status).body(Map.of("error", mensaje));
     }
+
+    // Login con correo o contraseña incorrectos: 401 Unauthorized
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<Map<String, String>> manejarCredenciales(CredencialesInvalidasException e) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", e.getMessage()));
+    }
 }

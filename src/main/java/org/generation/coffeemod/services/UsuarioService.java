@@ -4,6 +4,7 @@ import org.generation.coffeemod.models.Rol;
 import org.generation.coffeemod.models.Usuario;
 import org.generation.coffeemod.repositories.RolRepository;
 import org.generation.coffeemod.repositories.UsuarioRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -15,10 +16,21 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, RolRepository rolRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository, RolRepository rolRepository,
+                          PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
         this.rolRepository = rolRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    // Cifra la contraseña con BCrypt (si ya viene cifrada, la deja igual)
+    private String cifrar(String contrasena) {
+        if (contrasena == null || contrasena.startsWith("$2")) {
+            return contrasena;
+        }
+        return passwordEncoder.encode(contrasena);
     }
 
 
@@ -60,6 +72,7 @@ public class UsuarioService {
                 .orElseThrow(() -> new IllegalArgumentException("No existe el rol con id: " + rolId));
 
         usuario.setRol(rol);
+        usuario.setContrasena(cifrar(usuario.getContrasena()));
         return usuarioRepository.save(usuario);
     } // Guardar un usuario nuevo
 
@@ -74,7 +87,7 @@ public class UsuarioService {
             usuario.setCorreo(datos.getCorreo());
         }
         if (datos.getContrasena() != null) {
-            usuario.setContrasena(datos.getContrasena());
+            usuario.setContrasena(cifrar(datos.getContrasena()));
         }
         if (datos.getTelefono() != null) {
             usuario.setTelefono(datos.getTelefono());
