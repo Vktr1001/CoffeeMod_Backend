@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/acciones")
+@RequestMapping("/coffeemod/acciones")
 public class AccionController {
     //inyecta el service
     private final AccionService accionService;

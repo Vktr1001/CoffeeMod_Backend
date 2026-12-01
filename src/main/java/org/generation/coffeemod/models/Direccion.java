@@ -35,7 +35,7 @@ public class Direccion {
     @Column(name = "codigo_postal", length = 5, nullable = false)
     private String codigoPostal;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
 
