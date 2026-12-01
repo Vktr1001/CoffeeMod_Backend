@@ -1,5 +1,6 @@
 package org.generation.coffeemod.models;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -18,6 +19,8 @@ public class Usuario {
     @Column(name = "correo", length = 100, nullable = false, unique = true)
     private String correo;
 
+    // La contraseña se recibe en el JSON pero nunca se devuelve en las respuestas
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "contrasena", length = 255, nullable = false)
     private String contrasena;
 
@@ -33,7 +36,7 @@ public class Usuario {
     @Column(name = "fecha_registro")
     private LocalDateTime fechaRegistro;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_rol", nullable = false)
     private Rol rol;
 

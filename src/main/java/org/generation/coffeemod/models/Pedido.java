@@ -13,23 +13,30 @@ public class Pedido {
     @Column(name = "id_pedido")
     private Integer id;
 
-    @Column(name = "fecha")
+    @Column(name = "fecha", updatable = false)
     private LocalDateTime fecha;
 
     @Column(name = "total", precision = 10, scale = 2, nullable = false)
     private BigDecimal total;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_direccion", nullable = false)
     private Direccion direccion;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_estado", nullable = false)
     private EstadoPedido estado;
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.fecha == null) {
+            this.fecha = LocalDateTime.now();
+        }
+    } // fecha automatica
 
     public Pedido() {
     }
