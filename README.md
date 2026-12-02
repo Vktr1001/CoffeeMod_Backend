@@ -36,3 +36,14 @@ Los controllers y services se agregan en la Tarea 13.
 2. Abrir el proyecto en IntelliJ y esperar a que sincronice Gradle.
 3. En **Run → Edit Configurations → Environment variables** agregar `DB_PASSWORD=tu_contraseña_de_mysql` (y `DB_USER` si no usas root). La contraseña nunca se sube al repo.
 4. Correr `CoffeemodApiApplication`. Si en la consola sale `Started CoffeemodApiApplication` sin errores, la conexión funciona.
+
+## Login y registro (rama isaac/pulido-coffeemod)
+
+| Método | Ruta | Qué hace |
+|---|---|---|
+| POST | `/coffeemod/auth/login` | Recibe `{ "correo", "contrasena" }`. 200 con `{ id, nombre, correo, rol }` o 401 |
+| POST | `/coffeemod/auth/registro` | Recibe `{ "nombre", "correo", "telefono", "contrasena", "nivel" }`. Crea un comprador. 201 o 400 |
+
+- Las contraseñas se guardan cifradas con BCrypt (`spring-security-crypto`).
+- Al arrancar, los usuarios de ejemplo de `coffeemod_inserts.sql` reciben contraseñas de demo: administradores `Admin123`, compradores `Prueba123` (por ejemplo `admin@coffeemod.shop` / `Admin123`).
+- CORS abierto solo para Live Server (`localhost:5500` y `127.0.0.1:5500`).
