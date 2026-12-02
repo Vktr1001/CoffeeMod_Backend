@@ -26,6 +26,10 @@ public class ProductoService {
 
 
     public Producto addProducto(Producto producto) {
+        producto.setId(null);
+        if (producto.getSku() != null && productoRepository.findBySku(producto.getSku()).isPresent()) {
+            throw new IllegalArgumentException("Ya existe un producto con el SKU: " + producto.getSku());
+        }
         if (producto.getActivo() == null) {
             producto.setActivo(true);
         }
@@ -36,6 +40,11 @@ public class ProductoService {
     public Producto updateProducto(Integer id, Producto datos) {
         Producto producto = getProductoById(id);
 
+        if (datos.getSku() != null && !datos.getSku().equals(producto.getSku())
+                && productoRepository.findBySku(datos.getSku()).isPresent()) {
+            throw new IllegalArgumentException("Ya existe un producto con el SKU: " + datos.getSku());
+        }
+
         producto.setSku(datos.getSku());
         producto.setNombre(datos.getNombre());
         producto.setDescripcion(datos.getDescripcion());
@@ -43,7 +52,9 @@ public class ProductoService {
         producto.setStock(datos.getStock());
         producto.setNivel(datos.getNivel());
         producto.setImagenUrl(datos.getImagenUrl());
-        producto.setActivo(datos.getActivo());
+        if (datos.getActivo() != null) {
+            producto.setActivo(datos.getActivo());
+        }
         producto.setCategoria(datos.getCategoria());
         producto.setMarca(datos.getMarca());
 
@@ -53,7 +64,8 @@ public class ProductoService {
 
     public Producto deleteProducto(Integer id) {
         Producto producto = getProductoById(id);
-        productoRepository.delete(producto);
-        return producto;
-    }// Eliminar un producto por su id
+        // Borrado lógico: el producto puede estar en pedidos viejos, así que solo se desactiva
+        producto.setActivo(false);
+        return productoRepository.save(producto);
+    }// Desactivar un producto por su id (deja de verse en la tienda)
 }
