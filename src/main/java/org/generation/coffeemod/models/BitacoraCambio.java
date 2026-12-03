@@ -15,6 +15,16 @@ public class BitacoraCambio {
     @Column(name = "detalle", columnDefinition = "TEXT")
     private String detalle;
 
+    // Retro de Ro: qué dato cambió y sus valores antes y después
+    @Column(name = "campo", length = 50)
+    private String campo;
+
+    @Column(name = "valor_anterior", columnDefinition = "TEXT")
+    private String valorAnterior;
+
+    @Column(name = "valor_nuevo", columnDefinition = "TEXT")
+    private String valorNuevo;
+
     @Column(name = "fecha_hora")
     private LocalDateTime fechaHora;
 
@@ -79,5 +89,29 @@ public class BitacoraCambio {
 
     public void setAccion(Accion accion) {
         this.accion = accion;
+    }
+
+    public String getCampo() {
+        return campo;
+    }
+
+    public void setCampo(String campo) {
+        this.campo = campo;
+    }
+
+    public String getValorAnterior() {
+        return valorAnterior;
+    }
+
+    public void setValorAnterior(String valorAnterior) {
+        this.valorAnterior = valorAnterior;
+    }
+
+    public String getValorNuevo() {
+        return valorNuevo;
+    }
+
+    public void setValorNuevo(String valorNuevo) {
+        this.valorNuevo = valorNuevo;
     }
 }
