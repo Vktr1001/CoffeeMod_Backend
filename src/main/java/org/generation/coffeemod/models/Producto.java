@@ -1,6 +1,8 @@
 package org.generation.coffeemod.models;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
 import java.math.BigDecimal;
 
 @Entity
@@ -43,6 +45,17 @@ public class Producto {
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_marca", nullable = false)
     private Marca marca;
+
+    // Retro de Ro: fecha de la última modificación para dar seguimiento a los cambios
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    // Se llena sola al crear y al modificar el registro
+    @PrePersist
+    @PreUpdate
+    protected void marcarActualizacion() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
 
     public Producto() {
     }
@@ -133,5 +146,13 @@ public class Producto {
 
     public void setMarca(Marca marca) {
         this.marca = marca;
+    }
+
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
     }
 }

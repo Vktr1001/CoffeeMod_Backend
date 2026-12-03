@@ -31,12 +31,22 @@ public class Pedido {
     @JoinColumn(name = "id_estado", nullable = false)
     private EstadoPedido estado;
 
+    // Retro de Ro: fecha de la última modificación (por ejemplo, al cambiar el estado)
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
     @PrePersist
     protected void onCreate() {
         if (this.fecha == null) {
             this.fecha = LocalDateTime.now();
         }
+        this.fechaActualizacion = LocalDateTime.now();
     } // fecha automatica
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
 
     public Pedido() {
     }
@@ -87,5 +97,13 @@ public class Pedido {
 
     public void setEstado(EstadoPedido estado) {
         this.estado = estado;
+    }
+
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
     }
 }

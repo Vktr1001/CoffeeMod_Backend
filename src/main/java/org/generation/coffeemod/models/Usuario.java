@@ -40,6 +40,17 @@ public class Usuario {
     @JoinColumn(name = "id_rol", nullable = false)
     private Rol rol;
 
+    // Retro de Ro: fecha de la última modificación para dar seguimiento a los cambios
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    // Se llena sola al crear y al modificar el registro
+    @PrePersist
+    @PreUpdate
+    protected void marcarActualizacion() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
     public Usuario() {
     }
 
@@ -113,5 +124,13 @@ public class Usuario {
 
     public void setRol(Rol rol) {
         this.rol = rol;
+    }
+
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
     }
 }
