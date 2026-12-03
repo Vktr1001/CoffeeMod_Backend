@@ -27,17 +27,20 @@ public class ProductoController {
     }
 
     @PostMapping
-    public Producto addProducto(@RequestBody Producto producto) {
-        return productoService.addProducto(producto);
+    public Producto addProducto(@RequestBody Producto producto,
+                                @RequestParam(required = false) Integer usuarioId) {
+        return productoService.addProducto(producto, usuarioId);
     }
 
     @PutMapping("/{id}")
-    public Producto updateProducto(@PathVariable Integer id, @RequestBody Producto producto) {
-        return productoService.updateProducto(id, producto);
+    public Producto updateProducto(@PathVariable Integer id, @RequestBody Producto producto,
+                                   @RequestParam(required = false) Integer usuarioId) {
+        return productoService.updateProducto(id, producto, usuarioId);
     }
 
     @DeleteMapping("/{id}")
-    public Producto deleteProducto(@PathVariable Integer id) {
-        return productoService.deleteProducto(id);
+    public Producto deleteProducto(@PathVariable Integer id,
+                                   @RequestParam(required = false) Integer usuarioId) {
+        return productoService.deleteProducto(id, usuarioId);
     }
 }
