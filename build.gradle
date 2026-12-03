@@ -24,6 +24,8 @@ dependencies {
 	// Solo el modulo de cifrado de Spring Security (BCrypt), sin activar el login de Spring Security
 	implementation 'org.springframework.security:spring-security-crypto'
 	runtimeOnly 'com.mysql:mysql-connector-j'
+	// Driver de MariaDB para el servidor de AWS (el de MySQL falla con MariaDB 11: "Unknown column 'RESERVED'")
+	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -31,4 +33,9 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+// El .jar del deploy no debe llevar las credenciales locales de nadie
+tasks.named('bootJar') {
+	exclude 'application-local.properties'
 }
