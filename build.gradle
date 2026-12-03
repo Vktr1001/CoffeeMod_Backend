@@ -32,3 +32,8 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+// El .jar del deploy no debe llevar las credenciales locales de nadie
+tasks.named('bootJar') {
+	exclude 'application-local.properties'
+}
